@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ten Kicks – Fetal Movement Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff5f8;
+      color: #2d2d2d;
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 50%, #ffb3c6 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 20px 60px;
+    }
+    .hero-icon {
+      font-size: 72px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 20px;
+      opacity: 0.9;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: white;
+      color: #ff6b9d;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    }
+
+    /* Features */
+    .features {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 16px rgba(255, 107, 157, 0.1);
+      text-align: center;
+    }
+    .feature-card .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #ff6b9d;
+    }
+    .feature-card p {
+      font-size: 15px;
+      color: #666;
+    }
+
+    /* How it works */
+    .how {
+      background: white;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .how h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #2d2d2d;
+    }
+    .steps {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .step-num {
+      background: linear-gradient(135deg, #ff6b9d, #ffb3c6);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text h4 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .step-text p {
+      font-size: 15px;
+      color: #666;
+    }
+
+    /* Support */
+    .support {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+    .support h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .support-card {
+      background: white;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 2px 16px rgba(255, 107, 157, 0.1);
+    }
+    .support-card p {
+      color: #555;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    .support-card a {
+      color: #ff6b9d;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .support-card a:hover {
+      text-decoration: underline;
+    }
+    .faq-item {
+      border-top: 1px solid #f0e0e8;
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .faq-item h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .faq-item p {
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    footer {
+      background: #2d2d2d;
+      color: #aaa;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 14px;
+    }
+    footer a {
+      color: #ff8fab;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <span class="hero-icon">🤰</span>
+    <h1>Ten Kicks</h1>
+    <p>A simple, reassuring way to track your baby's fetal movements every day.</p>
+    <a class="badge" href="#">Download on the App Store</a>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature-card">
+      <span class="icon">👶</span>
+      <h3>Count Kicks</h3>
+      <p>Tap each time you feel your baby move. Reach 10 kicks within one hour.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon">⏱️</span>
+      <h3>Built-in Timer</h3>
+      <p>A 60-minute timer keeps track of your session. An orange warning alerts you when time is running low.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon">🔥</span>
+      <h3>Daily Streaks</h3>
+      <p>Stay consistent with streak tracking. See how many days in a row you've completed a session.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon">📊</span>
+      <h3>Session History</h3>
+      <p>Review today's completed sessions at a glance. Your data stays on your device.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon">📱</span>
+      <h3>Home Screen Widget</h3>
+      <p>Add the Ten Kicks widget to your home screen for quick access and a daily reminder.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon">🔒</span>
+      <h3>Private & Offline</h3>
+      <p>No account required. All data is stored locally on your iPhone — never uploaded anywhere.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Start a session</h4>
+          <p>Open the app and tap the large kick button to begin your daily tracking session.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Tap for each movement</h4>
+          <p>Every time you feel your baby kick, roll, or flutter — tap the button. The circular progress ring fills up as you go.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Reach 10 kicks</h4>
+          <p>Once you log 10 movements (within 1 hour), the session is marked complete with a celebration.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>Repeat daily</h4>
+          <p>Build a habit and maintain your streak. If anything feels off, contact your healthcare provider.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support -->
+  <section class="support">
+    <h2>Support</h2>
+    <div class="support-card">
+      <p>Have a question or ran into an issue? We're here to help.</p>
+      <p>Email us at <a href="mailto:support@tenkicks.app">support@tenkicks.app</a> and we'll get back to you as soon as possible.</p>
+
+      <div class="faq-item">
+        <h4>Is my data backed up?</h4>
+        <p>Ten Kicks stores all data locally on your device. If you have iCloud Backup enabled in iOS Settings, your app data will be included in your device backup.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if I miss a day?</h4>
+        <p>Your streak resets if you miss a day, but your session history is preserved. Just start fresh the next day!</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is this a medical device?</h4>
+        <p>No. Ten Kicks is a personal tracking tool and is not a substitute for medical advice. Always consult your doctor or midwife if you have concerns about your baby's movements.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Which iPhone models are supported?</h4>
+        <p>Ten Kicks requires iOS 16.0 or later and is compatible with all modern iPhones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Ten Kicks &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+</body>
+</html>
